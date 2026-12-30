@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Luyện toán tư duy lập trình</title>
+<meta name="claude:search" content="Trang tiếng Việt gồm 100 bài tập thuộc hai phần: tư duy toán học trong lập trình và ước, bội, số học nâng cao. Người học chọn bài, nhập đáp số, xem gợi ý và theo dõi tiến độ. Giao diện thẻ màu trắng xanh.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Baloo+2:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fc;--card:#fff;--soft:#f6f9fd;--ink:#10233f;--mute:#60718a;--line:#dde7f2;--blue:#1565a8;--tint:#e4f0fc;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1522;--card:#132033;--soft:#19283f;--ink:#e7eefa;--mute:#98aac5;--line:#263955;--blue:#6db6f5;--tint:#1b3452;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1522;--card:#132033;--soft:#19283f;--ink:#e7eefa;--mute:#98aac5;--line:#263955;--blue:#6db6f5;--tint:#1b3452;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 'Be Vietnam Pro',system-ui,sans-serif}
+header,main{max-width:1240px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}h1{margin:0;font-size:1.45rem}#tong{color:var(--mute)}
+main{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;padding-top:0}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}#ds{max-height:260px!important}}
+#ds,article,section{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 20px #1565a812;padding:20px}
+#ds{padding:8px;max-height:80vh;overflow:auto}#ds h3{margin:12px 8px 4px;font-size:.75rem;color:var(--blue)}
+button{font:600 .9rem 'Be Vietnam Pro',sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--blue)}:focus-visible{outline:3px solid var(--blue)}
+button[aria-pressed=true],#go{background:var(--blue);border-color:var(--blue);color:var(--card)}
+#ds button{display:flex;gap:8px;width:100%;text-align:left;border:0;font-weight:400;padding:7px 8px}
+#ds b{background:var(--tint);color:var(--blue);border-radius:6px;min-width:28px;text-align:center}#ds [aria-current=true]{background:var(--tint);font-weight:600}
+h2{margin:0;font-size:1.35rem;line-height:1.35}h4{margin:18px 0 6px;color:var(--blue);font-size:.9rem}
+#lvl{display:inline-block;margin:8px 0 0;background:var(--tint);color:var(--blue);border-radius:99px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:8px}pre{margin:4px 0 8px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;overflow:auto;white-space:pre-wrap}
+details{margin-top:12px;border:1px dashed var(--line);border-radius:10px;padding:8px 12px}summary{cursor:pointer;font-weight:600}
+.r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}textarea{width:100%;background:#0f1b2d;color:#e6eefa;border:0;border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,Consolas,monospace;resize:vertical;tab-size:4}#code{min-height:340px}
+body{background:radial-gradient(circle at 0 0,var(--tint),transparent 45%),var(--bg);min-height:100vh}
+header{margin-top:16px;margin-bottom:16px;width:calc(100% - 32px);max-width:1208px;padding:24px 28px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#1e2a78,#1565a8 55%,#0e8f9a);box-shadow:0 14px 34px #1565a840}
+h1{font-size:1.8rem;font-weight:800}#tong{color:#dbeafe}
+progress{display:block;width:280px;max-width:100%;height:10px;margin-top:8px;border:0;border-radius:99px;overflow:hidden;background:#ffffff33;appearance:none}progress::-webkit-progress-bar{background:#ffffff33}progress::-webkit-progress-value{background:#ffd66b}progress::-moz-progress-bar{background:#ffd66b}
+#cd{margin:0;background:#ffffff1f;padding:6px;border-radius:14px}#cd button{border:0;background:transparent;color:#fff}#cd button[aria-pressed=true]{background:#fff;color:#1e2a78}
+#ds,article,section{box-shadow:0 10px 30px #1e2a7814;border-radius:18px}article{border-top:6px solid var(--c,var(--blue))}
+h2{font-size:1.5rem;font-weight:800}#lvl{color:var(--c);border:1px solid var(--c);background:transparent}
+h4{display:flex;align-items:center;gap:8px}h4::before{content:'';width:4px;height:16px;border-radius:4px;background:var(--c,var(--blue))}
+button{transition:transform .15s,box-shadow .15s}button:hover{transform:translateY(-1px);box-shadow:0 4px 12px #1565a826}
+#go{background:linear-gradient(120deg,#1565a8,#0e8f9a);border:0;color:#fff;padding:10px 26px}
+#code{border-top:30px solid #1c2b44;box-shadow:inset 0 0 0 1px #ffffff14}
+details{background:var(--soft)}#res{font-weight:600}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style></head><body><script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script><script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+<header><div><h1>Luyện toán tư duy lập trình</h1><div id="tong"></div><progress id="pg" max="100" value="0" aria-label="Tiến độ"></progress></div><div class="r" id="cd"><button>Tư duy toán học</button><button>Số học nâng cao</button></div></header>
+<main><nav id="ds" aria-label="Danh sách bài"></nav><article id="art"><h2 id="h"></h2><p id="lvl"></p><h4>Đề bài</h4><p id="d"></p><h4>Dữ liệu vào và kết quả</h4><p id="io"></p><h4>Ví dụ 1</h4><div class="ex"><div>Input<pre id="si"></pre></div><div>Output<pre id="so"></pre></div></div><h4>Ví dụ 2</h4><div class="ex"><div>Input<pre id="si2"></pre></div><div>Output<pre id="so2"></pre></div></div><details id="gy"><summary>Xem gợi ý giải</summary><p id="g"></p></details></article>
+<section><div class="r"><button id="py">Python</button><button id="cpp">C++</button></div><textarea id="code" spellcheck="false" aria-label="Bài làm"></textarea><div id="tay"></div>
+<div class="r"><button id="go">Chấm bài</button><button id="try">Chạy thử</button><button id="next">Bài tiếp theo</button></div><pre id="res" aria-live="polite" hidden></pre></section></main>
+<script>
+const rg=n=>Array.from({length:Math.max(n,0)},(_,i)=>i+1),sm=a=>a.reduce((x,y)=>x+y,0),ct=(n,f)=>rg(n).filter(f).length;
+const g=(a,b)=>b?g(b,a%b):a,l=(a,b)=>a/g(a,b)*b;
+const dv=n=>{const r=[];for(let i=1;i*i<=n;i++)if(n%i==0){r.push(i);if(i*i<n)r.push(n/i)}return r.sort((a,b)=>a-b)};
+const nd=n=>dv(n).length,isp=n=>nd(n)==2,pf=n=>{const r=[];for(let p=2;n>1;p++)while(n%p==0){r.push(p);n/=p}return r};
+const ds=n=>sm([...String(n)].map(Number)),first=(f,x=1)=>{while(!f(x))x++;return x},tri=x=>x*(x+1)/2;
+const rec=(s,n)=>{while(s.length<n)s.push(sm(s.slice(-s.k)));return s[n-1]},seq=(a,n)=>{const k=a.length;while(a.length<n)a.push(sm(a.slice(-k)));return a[n-1]};
+const L=[
+['1.1','Nhận dạng quy luật dãy số','Viết vài số hạng, xét hiệu, tích hoặc tổng các số đứng trước.',[
+['n|Dãy 2, 5, 8, 11, … Tìm số hạng thứ n.','5|20|100|999',n=>3*n-1],
+['n|Dãy 1, 4, 9, 16, … Tìm số hạng thứ n.','6|25|100|3000',n=>n*n],
+['n|Dãy 2, 6, 12, 20, … Tìm số hạng thứ n.','5|30|100|2026',n=>n*(n+1)],
+['n|Dãy 1, 1, 2, 3, 5, 8, … Tìm số hạng thứ n.','7|20|40|70',n=>seq([1,1],n)],
+['n|Dãy 1, 3, 7, 15, 31, … Tìm số hạng thứ n.','6|10|25|40',n=>2**n-1],
+['n|Dãy 1, 2, 2, 3, 3, 3, 4, 4, 4, 4, … Tìm số hạng thứ n.','8|55|56|5000',n=>first(k=>tri(k)>=n)],
+['n|Dãy 1, 1, 1, 3, 5, 9, 17, … Tìm số hạng thứ n.','6|10|25|40',n=>seq([1,1,1],n)]]],
+['1.2','Tính tổng dãy số','Tìm công thức tổng hoặc dùng vòng lặp.',[
+['n|Tính 1 + 2 + … + n.','10|100|5000|100000',tri],
+['n|Tính tổng n số lẻ đầu tiên.','5|50|1000|30000',n=>n*n],
+['n|Tính 1² + 2² + … + n².','3|10|500|10000',n=>sm(rg(n).map(i=>i*i))],
+['n|Tính 1³ + 2³ + … + n³.','3|10|100|2000',n=>tri(n)**2],
+['n|Tính 1×2 + 2×3 + … + n×(n+1).','3|10|100|5000',n=>n*(n+1)*(n+2)/3],
+['n|Tính 1 − 2 + 3 − 4 + … (đến n).','5|10|999|10000',n=>n%2?(n+1)/2:-n/2],
+['n|Tính tổng các số từ 1 đến n chia hết cho 3 hoặc 5.','10|100|1000|50000',n=>sm(rg(n).filter(i=>i%3==0||i%5==0))]]],
+['1.3','Tìm số hạng thứ N','Lập công thức truy hồi hoặc công thức tổng quát.',[
+['a d n|Cấp số cộng có số đầu a, công sai d. Tìm số hạng thứ n.','2 3 5|10 7 100|5 -2 30|1 999 9999',(a,d,n)=>a+(n-1)*d],
+['a q n|Cấp số nhân có số đầu a, công bội q. Tìm số hạng thứ n.','2 3 4|1 2 30|5 5 8|3 10 10',(a,q,n)=>a*q**(n-1)],
+['n|Số tam giác thứ n (1, 3, 6, 10, …) là bao nhiêu?','4|40|400|40000',tri],
+['a n|u₁ = a, mỗi số sau bằng 2 lần số trước cộng 1. Tìm uₙ.','1 4|3 10|5 20|7 30',(a,n)=>(a+1)*2**(n-1)-1],
+['n|Tìm số nguyên dương thứ n không chia hết cho 3.','4|10|1000|20000',n=>n+Math.floor((n-1)/2)],
+['n|Tìm số nguyên tố thứ n.','5|25|100|500',n=>{let x=1;for(let i=0;i<n;i++)x=first(isp,x+1);return x}]]],
+['1.4','Tìm N thỏa mãn điều kiện','Tăng N dần đến khi điều kiện đổi.',[
+['S|Tìm N nhỏ nhất để 1 + … + N > S.','10|100|5000|1000000',S=>first(n=>tri(n)>S)],
+['S|Tìm N lớn nhất để 1 + … + N ≤ S.','10|99|5050|999999',S=>first(n=>tri(n)>S)-1],
+['S|Tìm N nhỏ nhất để 2ᴺ > S.','7|64|5000|1000000000',S=>first(n=>2**n>S)],
+['S|Tìm N nhỏ nhất để N! > S.','6|100|5040|100000000',S=>first(n=>rg(n).reduce((a,b)=>a*b)>S)],
+['S|Tìm N nhỏ nhất để 1² + … + N² ≥ S.','14|100|10000|1000000',S=>{let n=0,t=0;while(t<S)t+=++n*n;return n}],
+['S|Tìm N lớn nhất để N² ≤ S.','17|100|999999|100000000',S=>Math.floor(Math.sqrt(S))]]],
+['1.5','Chữ số và cấu tạo số','Tách chữ số bằng % 10 và // 10, hoặc dùng chuỗi.',[
+['n|Tính tổng các chữ số của n.','1234|9999|100000|987654321',ds],
+['n|n có bao nhiêu chữ số chẵn?','1234|2468|13579|1002003',n=>[...''+n].filter(c=>c%2==0).length],
+['n|Viết số n theo thứ tự ngược lại (bỏ số 0 ở đầu).','1234|1200|907|123456789',n=>+[...''+n].reverse().join('')],
+['n|Từ 1 đến n có bao nhiêu số đối xứng?','30|100|1000|20000',n=>ct(n,i=>''+i==[...''+i].reverse().join(''))],
+['n|Tìm chữ số lớn nhất của n.','1523|1000|4444|120934',n=>Math.max(...[...''+n])],
+['k|Viết liền 123456789101112… Chữ số thứ k là gì?','10|15|190|5000',k=>+rg(k).join('')[k-1]]]],
+['1.6','Chia hết và tính chất số học','Dùng phép chia lấy dư và nguyên lý bù trừ.',[
+['n a b|Đếm số từ 1 đến n chia hết cho a hoặc b.','20 2 3|100 4 6|5000 7 9|100000 12 18',(n,a,b)=>ct(n,i=>i%a==0||i%b==0)],
+['n a b|Đếm số từ 1 đến n chia hết cho a nhưng không chia hết cho b.','20 2 3|100 4 6|5000 7 9|100000 5 10',(n,a,b)=>ct(n,i=>i%a==0&&i%b!=0)],
+['n|Từ 1 đến n có bao nhiêu số chia hết cho tổng chữ số của nó?','12|100|1000|20000',n=>ct(n,i=>i%ds(i)==0)],
+['n|n! tận cùng bằng bao nhiêu chữ số 0?','10|25|100|100000',n=>{let c=0;for(let p=5;p<=n;p*=5)c+=Math.floor(n/p);return c}],
+['a b m|Tính aᵇ chia m lấy dư.','2 10 1000|3 100 7|7 5000 13|123 20000 1009',(a,b,m)=>rg(b).reduce(r=>r*a%m,1)],
+['n k|Tính tổng các số từ 1 đến n chia hết cho k.','10 3|100 7|5000 11|100000 13',(n,k)=>sm(rg(n).filter(i=>i%k==0))]]],
+['1.7','Bất biến và nguyên lý cực hạn','Tìm đại lượng không đổi hoặc xét trường hợp xấu nhất.',[
+['c k|Có bi c màu. Cần lấy ít nhất bao nhiêu viên để chắc chắn có k viên cùng màu?','3 2|5 4|12 10|100 57',(c,k)=>c*(k-1)+1],
+['n|Bảng ghi 1..n. Mỗi lần xóa a, b và viết a+b−1. Số cuối cùng là gì?','4|10|100|5000',n=>tri(n)-n+1],
+['n|Bảng ghi 1..n. Mỗi lần xóa a, b và viết |a−b|. Số cuối nhỏ nhất có thể là bao nhiêu?','3|4|10|2026',n=>tri(n)%2],
+['m n|Đặt được nhiều nhất bao nhiêu quân domino 1×2 lên bảng m×n?','2 3|3 3|7 9|1000 999',(m,n)=>Math.floor(m*n/2)],
+['n|Tách n thành tổng các số nguyên dương. Tích lớn nhất là bao nhiêu? (n ≥ 2)','5|8|20|40',n=>{const d=[1];for(let i=1;i<=n;i++)d[i]=Math.max(...rg(i).map(j=>j*d[i-j]));return d[n]}],
+['n|n tách được thành tổng nhiều nhất bao nhiêu số nguyên dương khác nhau?','6|10|1000|1000000',n=>first(k=>tri(k)>n)-1]]],
+['1.8','Suy luận và tối ưu phép tính','Làm ngược, tham lam hoặc tìm quy luật để giảm số phép tính.',[
+['n|Từ 1, mỗi bước nhân 2 hoặc cộng 1. Ít nhất bao nhiêu bước được n?','10|64|2026|1000000',n=>{const s=n.toString(2);return s.length+s.split('1').length-3}],
+['a n|Tìm chữ số tận cùng của aⁿ.','2 10|7 100|13 2027|99 100000',(a,n)=>rg(n).reduce(r=>r*a%10,1)],
+['n|Đổi n nghìn đồng bằng các tờ 500, 200, 100, 50, 20, 10, 5, 2, 1. Cần ít nhất mấy tờ?','8|388|999|12345',n=>[500,200,100,50,20,10,5,2,1].reduce((c,t)=>{c+=Math.floor(n/t);n%=t;return c},0)],
+['n|Nếu n chẵn thì chia 2, lẻ thì nhân 3 cộng 1. Mấy bước để về 1?','6|7|27|97',n=>{let c=0;while(n>1){n=n%2?3*n+1:n/2;c++}return c}],
+['n|n bóng đèn đang tắt. Lượt i đổi trạng thái các đèn là bội của i (i = 1..n). Cuối cùng mấy đèn sáng?','5|16|1000|1000000',n=>Math.floor(Math.sqrt(n))],
+['n|Tính tổng n//1 + n//2 + … + n//n.','5|10|1000|100000',n=>sm(rg(n).map(i=>Math.floor(n/i)))]]],
+['2.1','Ước và bội của một số','Duyệt ước đến căn bậc hai của n.',[
+['n|n có bao nhiêu ước dương?','12|36|1024|100000',nd],
+['n|Tìm ước lớn hơn 1 nhỏ nhất của n (n > 1).','15|49|97|999983',n=>dv(n)[1]],
+['n|Tìm ước lớn nhất nhỏ hơn n (n > 1).','12|49|97|100000',n=>dv(n).at(-2)],
+['k n|Tìm bội nhỏ nhất của k không nhỏ hơn n.','7 50|12 200|23 1000|37 500000',(k,n)=>Math.ceil(n/k)*k],
+['k a b|Đoạn [a; b] có bao nhiêu bội của k?','5 1 99|8 100 500|13 200 3000|7 14 14',(k,a,b)=>Math.floor(b/k)-Math.floor((a-1)/k)],
+['k m|Tính tổng m bội dương đầu tiên của k.','3 4|7 10|25 100|13 5000',(k,m)=>k*tri(m)],
+['n|Tìm ước lẻ lớn nhất của n.','12|64|360|999999',n=>{while(n%2==0)n/=2;return n}]]],
+['2.2','Tổng ước, số có k ước','Số có đúng 3 ước là bình phương của số nguyên tố.',[
+['n|Tính tổng các ước dương của n.','12|28|500|100000',n=>sm(dv(n))],
+['n|Đếm số hoàn hảo không vượt quá n.','10|30|500|10000',n=>ct(n,i=>sm(dv(i))==2*i)],
+['n|Đếm số có đúng 3 ước trong đoạn 1..n.','10|50|1000|100000',n=>ct(n,i=>nd(i)==3)],
+['n|Đếm số có đúng 4 ước trong đoạn 1..n.','10|30|1000|20000',n=>ct(n,i=>nd(i)==4)],
+['n k|Đếm số có đúng k ước trong đoạn 1..n.','20 2|100 6|1000 8|20000 12',(n,k)=>ct(n,i=>nd(i)==k)],
+['n|Trong 1..n, tìm số có nhiều ước nhất (nếu bằng nhau lấy số nhỏ nhất).','10|100|1000|20000',n=>rg(n).reduce((b,i)=>nd(i)>nd(b)?i:b)],
+['k|Tìm số nguyên dương nhỏ nhất có đúng k ước.','3|4|6|12',k=>first(i=>nd(i)==k)]]],
+['2.3','UCLN và thuật toán Euclid','UCLN(a, b) = UCLN(b, a % b).',[
+['a b|Tìm UCLN(a, b).','48 18|252 105|1071 462|1000000 35000',g],
+['a b c|Tìm UCLN(a, b, c).','24 36 60|210 315 525|7 14 21|1001 1547 2093',(a,b,c)=>g(g(a,b),c)],
+['n x₁ … xₙ|Tìm UCLN của n số.','3 12 18 24|4 100 250 400 50|2 17 13|5 36 72 108 180 90',(n,...x)=>x.reduce(g)],
+['a b|Thuật toán Euclid chia lấy dư bao nhiêu lần đến khi dư 0?','48 18|10 5|89 55|1071 462',(a,b)=>{let c=0;while(b){[a,b]=[b,a%b];c++}return c}],
+['a b|Rút gọn phân số a/b rồi in tổng tử và mẫu.','6 8|100 25|462 1071|17 19',(a,b)=>(a+b)/g(a,b)],
+['a b|Cắt hình a×b thành các hình vuông bằng nhau, cạnh lớn nhất. Được mấy hình?','6 4|12 18|100 75|1024 768',(a,b)=>a*b/g(a,b)**2]]],
+['2.4','BCNN và quan hệ với UCLN','a × b = UCLN × BCNN.',[
+['a b|Tìm BCNN(a, b).','4 6|12 18|84 120|1234 5678',l],
+['a b c|Tìm BCNN(a, b, c).','2 3 4|6 8 10|15 28 36|99 100 101',(a,b,c)=>l(l(a,b),c)],
+['n|Tìm số nhỏ nhất chia hết cho mọi số từ 1 đến n.','4|10|20|30',n=>rg(n).reduce(l)],
+['d m a|Hai số có UCLN d, BCNN m, một số là a. Tìm số kia.','6 60 12|15 420 60|1 77 7|24 2376 216',(d,m,a)=>d*m/a],
+['a b t|Đèn A nháy mỗi a giây, đèn B mỗi b giây, bắt đầu cùng lúc. Trong t giây sau đó chúng nháy cùng nhau mấy lần?','4 6 60|5 7 100|12 18 3600|9 9 100',(a,b,t)=>Math.floor(t/l(a,b))],
+['d m|Đếm cặp a ≤ b có UCLN = d và BCNN = m.','2 12|1 30|5 300|3 630',(d,m)=>m%d?0:dv(m/d).filter(x=>x*x<=m/d&&g(x,m/d/x)==1).length]]],
+['2.5','Phân tích thừa số nguyên tố','Chia dần cho 2, 3, 5, …',[
+['n|Tìm ước nguyên tố lớn nhất của n (n > 1).','84|1386|9999|600851',n=>pf(n).at(-1)],
+['n|Tính tổng các ước nguyên tố khác nhau của n.','12|90|2310|8712',n=>sm([...new Set(pf(n))])],
+['n|Phân tích n có bao nhiêu thừa số nguyên tố, kể cả lặp?','12|64|360|100000',n=>pf(n).length],
+['n|n có bao nhiêu ước nguyên tố khác nhau?','12|64|30030|99999',n=>new Set(pf(n)).size],
+['n p|Tìm số mũ của số nguyên tố p trong n!.','10 2|25 5|100 3|100000 7',(n,p)=>{let c=0;while(n=Math.floor(n/p))c+=n;return c}],
+['n|Tìm m nhỏ nhất để n × m là số chính phương.','12|18|360|99999',n=>first(m=>Number.isInteger(Math.sqrt(n*m)))]]],
+['2.6','Đếm ước từ phân tích thừa số','Số ước bằng tích các (số mũ + 1).',[
+['a b c|N = 2ᵃ·3ᵇ·5ᶜ có bao nhiêu ước?','2 1 1|4 3 2|10 6 5|20 0 7',(a,b,c)=>(a+1)*(b+1)*(c+1)],
+['n|n có bao nhiêu ước chẵn?','12|48|360|99999',n=>dv(n).filter(x=>x%2==0).length],
+['n|n có bao nhiêu ước là số chính phương?','12|36|3600|100000',n=>dv(n).filter(x=>Number.isInteger(Math.sqrt(x))).length],
+['n|n! có bao nhiêu ước? (n ≤ 30)','4|10|20|30',n=>{const e={};rg(n).forEach(i=>pf(i).forEach(p=>e[p]=(e[p]||0)+1));return Object.values(e).reduce((a,v)=>a*(v+1),1)}],
+['a b|Tính tổng các ước của 2ᵃ·3ᵇ.','1 1|3 2|10 5|20 10',(a,b)=>(2**(a+1)-1)*(3**(b+1)-1)/2],
+['n|n² có bao nhiêu ước?','6|12|1000|99999',n=>nd(n*n)]]],
+['2.7','Đếm cặp theo UCLN','Đặt a = Kx, b = Ky với x, y nguyên tố cùng nhau.',[
+['n k|Đếm cặp 1 ≤ a ≤ b ≤ n có UCLN(a, b) = k.','10 2|30 5|100 10|600 3',(n,k)=>sm(rg(Math.floor(n/k)).map(y=>ct(y,x=>g(x,y)==1)))],
+['s k|Đếm cặp 0 < a < b có a + b = s và UCLN = k.','20 2|90 5|360 12|10000 4',(s,k)=>ct(Math.ceil(s/2)-1,a=>g(a,s-a)==k)],
+['n|Đếm cặp 1 ≤ a < b ≤ n nguyên tố cùng nhau.','4|10|100|500',n=>sm(rg(n).map(b=>ct(b-1,a=>g(a,b)==1)))],
+['n|Đếm số từ 1 đến n nguyên tố cùng nhau với n.','9|12|97|100000',n=>ct(n,i=>g(i,n)==1)],
+['n|Đếm cặp a ≤ b có a × b = n và UCLN(a, b) = 1.','12|30|210|100000',n=>dv(n).filter(a=>a*a<=n&&g(a,n/a)==1).length],
+['k n x₁ … xₙ|Đếm cặp vị trí i < j trong dãy có UCLN(xᵢ, xⱼ) = k.','2 4 2 4 6 8|3 3 3 6 9|1 4 2 3 4 5|5 5 5 10 15 20 25',(k,n,...x)=>sm(x.map((a,i)=>x.slice(i+1).filter(b=>g(a,b)==k).length))]]],
+['2.8','Ước chung, bội chung nâng cao','Ước chung của a, b là ước của UCLN(a, b).',[
+['a b c r|Tìm số nhỏ nhất lớn hơn r chia a, b, c đều dư r.','3 4 5 1|8 12 18 5|15 28 36 7|11 13 17 2',(a,b,c,r)=>l(l(a,b),c)+r],
+['a b|a và b có bao nhiêu ước chung?','36 48|180 300|17 19|1260 1680',(a,b)=>nd(g(a,b))],
+['a b|Tính tổng các ước chung của a và b.','36 48|180 300|17 19|1260 1680',(a,b)=>sm(dv(g(a,b)))],
+['a b n|Đếm bội chung của a và b trong đoạn 1..n.','4 6 100|3 5 1000|12 18 5000|7 7 50',(a,b,n)=>Math.floor(n/l(a,b))],
+['n|Đếm số trong 1..n có số lượng ước là số nguyên tố.','10|30|1000|20000',n=>ct(n,i=>isp(nd(i)))],
+['n|Trong 1..n có bao nhiêu số cùng đạt số ước nhiều nhất?','10|100|1000|20000',n=>{const c=rg(n).map(nd),m=c.reduce((a,b)=>Math.max(a,b));return c.filter(x=>x==m).length}]]]];
+const T=[['Chuyên đề 01 · Tư duy','Tư duy toán học trong lập trình','Quy luật, dãy số, bài toán tìm số và mô hình hóa toán học.'],['Chuyên đề 02 · Số học','Ước, bội và số học nâng cao','UCLN, BCNN, phân tích thừa số nguyên tố và đếm ước.']];
+let S={};try{S=JSON.parse(localStorage.getItem('bt100v2'))||{}}catch(e){}
+const $=x=>document.getElementById(x),K=['#0f9f8f','#3b72f0','#a14fd0','#e0456b'],NM=['Cơ bản','Trung bình','Khá khó','Nâng cao'];
+const Q=L.flatMap((x,i)=>x[3].map(([t,v,f],j)=>{const [input,text]=t.split(/\|(.*)/s),ts=v.split('|');return{i,input,f,ts,key:x[0]+'-'+j,lv:Math.floor(i%8/2),e:[text,f(...ts[0].split(' ').map(Number)),x[2]]}}));
+const N='Dãy cách đều 3|Dãy số chính phương|Tích hai số liên tiếp|Dãy Fibonacci|Dãy lũy thừa 2 trừ 1|Dãy lặp theo giá trị|Dãy Tribonacci|Tổng từ 1 đến n|Tổng n số lẻ đầu tiên|Tổng bình phương|Tổng lập phương|Tổng tích liên tiếp|Tổng đan dấu|Tổng bội của 3 hoặc 5|Số hạng cấp số cộng|Số hạng cấp số nhân|Số tam giác|Dãy truy hồi nhân 2 cộng 1|Số không chia hết cho 3|Số nguyên tố thứ n|Tổng vượt quá S|Tổng không quá S|Lũy thừa 2 vượt S|Giai thừa vượt S|Tổng bình phương đạt S|Căn bậc hai nguyên|Tổng chữ số|Đếm chữ số chẵn|Số đảo ngược|Đếm số đối xứng|Chữ số lớn nhất|Chữ số thứ k|Chia hết cho a hoặc b|Chia hết a, không chia hết b|Số Harshad|Số 0 tận cùng của n!|Lũy thừa lấy dư|Tổng các bội của k|Nguyên lý Dirichlet|Thay a, b bằng a+b−1|Thay a, b bằng ¦a−b¦|Lát domino|Tách số có tích lớn nhất|Tách thành các số khác nhau|Nhân 2 cộng 1 ít bước nhất|Chữ số tận cùng của lũy thừa|Đổi tiền ít tờ nhất|Dãy Collatz|Bật tắt bóng đèn|Tổng phần nguyên n//i|Đếm số ước|Ước nhỏ nhất lớn hơn 1|Ước lớn nhất nhỏ hơn n|Bội nhỏ nhất từ n|Đếm bội trong đoạn|Tổng m bội đầu tiên|Ước lẻ lớn nhất|Tổng các ước|Đếm số hoàn hảo|Số có 3 ước|Số có 4 ước|Số có k ước|Số nhiều ước nhất|Số nhỏ nhất có k ước|UCLN hai số|UCLN ba số|UCLN của dãy số|Số bước Euclid|Rút gọn phân số|Cắt hình vuông|BCNN hai số|BCNN ba số|Chia hết cho mọi số 1..n|Tìm số còn lại|Đèn nháy cùng lúc|Cặp số biết UCLN và BCNN|Ước nguyên tố lớn nhất|Tổng ước nguyên tố|Đếm thừa số nguyên tố|Đếm ước nguyên tố khác nhau|Số mũ trong n!|Nhân để thành số chính phương|Số ước từ số mũ|Đếm ước chẵn|Đếm ước chính phương|Số ước của n!|Tổng ước của 2ᵃ·3ᵇ|Số ước của n²|Cặp có UCLN bằng k|Cặp có tổng s, UCLN k|Cặp nguyên tố cùng nhau|Phi hàm Euler|Phân tích thành tích nguyên tố cùng nhau|Cặp trong dãy có UCLN k|Chia cùng số dư|Đếm ước chung|Tổng ước chung|Đếm bội chung|Số ước là số nguyên tố|Đếm số đạt nhiều ước nhất'.split('|').map(x=>x.replaceAll('¦','|'));
+let cur=0;
+function show(n){cur=(n+100)%100;const q=Q[cur],c=cur<50?0:1,k=cur%50;
+$('tong').textContent=`Đã hoàn thành ${Q.filter(x=>S[x.key]).length}/100 bài. ${T[c][1]}`;
+[...$('cd').children].forEach((b,x)=>b.setAttribute('aria-pressed',x==c));
+const c0=cur<50?0:8;$('ds').innerHTML=L.slice(c0,c0+8).map((x,y)=>`<h3>${x[0]} ${x[1]}</h3>`+Q.map((v,n)=>v.i!=c0+y?'':`<button data-n="${n}" aria-current="${n==cur}"><b>${S[v.key]?'✓':n%50+1}</b>${N[n]}</button>`).join('')).join('');
+const li=$('ds').querySelector?.('[aria-current=true]');if(li)$('ds').scrollTop=li.offsetTop-$('ds').offsetTop-90;
+const t2=tests()[1];$('si2').textContent=t2[0];$('so2').textContent=t2[1];$('h').textContent=`Bài ${k+1}. ${N[cur]}`;$('lvl').textContent=`${L[q.i][0]}, mức ${NM[q.lv].toLowerCase()}`;
+$('art').style.setProperty('--c',K[q.lv]);$('d').textContent=q.e[0];$('g').textContent=q.e[2];$('gy').open=false;
+$('io').textContent='Input (một dòng, cách nhau bởi dấu cách): '+q.input+'. Output: một số nguyên.';
+$('pg').value=Q.filter(x=>S[x.key]).length;$('si').textContent=q.ts[0];$('so').textContent=q.e[1];draw()}
+let St={lang:'py',code:{}};try{St=JSON.parse(localStorage.getItem('code100v2'))||St}catch(x){}
+const save=()=>{try{localStorage.setItem('code100v2',JSON.stringify(St))}catch(x){}};
+const ck=()=>St.lang+Q[cur].key,tests=()=>Q[cur].ts.map(v=>[v,String(Q[cur].f(...v.split(' ').map(Number)))]);
+function draw(){const C=St.lang=='cpp';$('code').value=St.code[ck()]||'';$('code').placeholder=C?'// Viết chương trình C++ ở đây':'# Viết chương trình Python ở đây';
+$('py').setAttribute('aria-pressed',!C);$('cpp').setAttribute('aria-pressed',C);$('try').hidden=C;$('res').hidden=true;
+$('tay').innerHTML=C?'<p>Chạy mã C++ trên máy với từng bộ dữ liệu, dán kết quả vào ô rồi bấm Chấm bài.</p>'+tests().map((t,i)=>`Test ${i+1}<pre>${t[0]}</pre><textarea rows="1" aria-label="Kết quả test ${i+1}"></textarea>`).join(''):''}
+async function run(code,input){let out='';const lines=input.split('\n');
+Sk.configure({__future__:Sk.python3,output:v=>out+=v,inputfunTakesPrompt:true,inputfun:()=>lines.shift()||'',read:f=>{if(!Sk.builtinFiles.files[f])throw'Không có thư viện '+f;return Sk.builtinFiles.files[f]}});
+Sk.execLimit=4000;await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody('<stdin>',false,code,true));return out}
+async function judge(all){const C=St.lang=='cpp',n=cur,key=ck(),code=$('code').value,set=all?tests():[[$('si').textContent,$('so').textContent]],o=[...$('tay').querySelectorAll('textarea')],rows=[];let pass=0;
+$('res').hidden=false;if(!C&&!window.Sk){$('res').textContent='Chưa tải được trình chạy Python. Hãy tải lại trang.';return}
+$('go').disabled=$('try').disabled=true;$('res').textContent='Đang chấm...';
+for(const[i,[v,w]]of set.entries()){try{const out=C?o[i].value:await run(code,v),ok=out.trim()==w;pass+=ok;rows.push(`Test ${i+1}: ${ok?'đúng':'sai'}`+(all?'':'\nKết quả của em:\n'+out))}catch(x){rows.push(`Test ${i+1}: lỗi\n${x}`)}}
+$('go').disabled=$('try').disabled=false;if(n!=cur||key!=ck())return;
+if(all){rows.push('Điểm: '+Math.round(pass/set.length*100)/10);if(pass==set.length){S[Q[n].key]=1;try{localStorage.setItem('bt100v2',JSON.stringify(S))}catch(x){}const keep=o.map(x=>x.value);show(n);$('tay').querySelectorAll('textarea').forEach((x,i)=>x.value=keep[i])}}
+$('res').hidden=false;$('res').textContent=rows.join('\n')}
+$('code').oninput=()=>{St.code[ck()]=$('code').value;save()};
+$('code').onkeydown=x=>{if(x.key=='Tab'&&!x.shiftKey){x.preventDefault();x.target.setRangeText('    ',x.target.selectionStart,x.target.selectionEnd,'end');x.target.oninput()}};
+$('py').onclick=()=>{St.lang='py';save();draw()};$('cpp').onclick=()=>{St.lang='cpp';save();draw()};
+$('try').onclick=()=>judge(false);$('go').onclick=()=>judge(true);
+[...$('cd').children].forEach((b,c)=>b.onclick=()=>show(c*50));
+$('next').onclick=()=>show(cur+1);
+$('ds').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.n);if(innerWidth<981)$('art').scrollIntoView()}};
+show(0);
+</script></body></html>
